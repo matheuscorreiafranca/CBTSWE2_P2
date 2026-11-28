@@ -28,7 +28,7 @@ try {
         try { $null = Invoke-RestMethod http://localhost:5080/health; $ready = $true; break } catch { Start-Sleep -Seconds 1 }
     }
     if (!$ready) { throw 'A API não iniciou no tempo esperado.' }
-    $web = Start-Process npm.cmd -ArgumentList 'run dev --prefix src/Catalogo.Web' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logPath/web.log" -RedirectStandardError "$logPath/web-error.log"
+    $web = Start-Process $env:ComSpec -ArgumentList '/d /c npm.cmd run dev --prefix src/Catalogo.Web' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logPath/web.log" -RedirectStandardError "$logPath/web-error.log"
     $processes += $web
     $webReady = $false
     for ($attempt=0; $attempt -lt 40; $attempt++) {

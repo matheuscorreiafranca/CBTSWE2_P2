@@ -1,0 +1,12 @@
+{
+  "passed": 7,
+  "checks": [
+    "Login pela API com JWT de usu\u00E1rio ativo",
+    "Cadastro e consulta reais com listagem sincronizada",
+    "Edi\u00E7\u00E3o de nome preservando senha",
+    "Pesquisa e filtro de usu\u00E1rios ativos",
+    "Inativa\u00E7\u00E3o e rejei\u00E7\u00E3o de login pela mesma API",
+    "Reativa\u00E7\u00E3o de usu\u00E1rio",
+    "Exclus\u00E3o real e atualiza\u00E7\u00E3o da tabela"
+  ]
+}

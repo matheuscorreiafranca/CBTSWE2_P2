@@ -1,0 +1,21 @@
+{
+  "passed": 15,
+  "checks": [
+    "Credenciais inválidas rejeitadas",
+    "Login ativo e sessão JWT",
+    "Cadastro real de quatro produtos",
+    "Edição de produto",
+    "Inativação de produto",
+    "Pesquisa e filtro por status",
+    "Consulta individual e auditoria",
+    "Reativação de produto",
+    "Confirmação e exclusão real",
+    "Criador preservado e último editor diferente registrado, inclusive no status",
+    "Usuário inativado perde acesso com token já emitido",
+    "Login de inativo rejeitado",
+    "Layout móvel sem perda das operações",
+    "Swagger com CRUD documentado",
+    "SQLite real com duas tabelas, float/REAL e duas chaves estrangeiras"
+  ],
+  "errors": []
+}

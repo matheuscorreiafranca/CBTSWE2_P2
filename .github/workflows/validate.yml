@@ -15,12 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Restore tools and scaffold initial migration if absent
-        run: |
-          dotnet tool restore
-          if [ ! -d src/Catalogo.Api/Migrations ]; then
-            dotnet ef migrations add InitialCreate --project src/Catalogo.Api
-          fi
+      - name: Restore migration tools
+        run: dotnet tool restore
       - run: dotnet test tests/Catalogo.Tests -c Release --logger 'trx;LogFileName=integration.trx'
       - run: npm ci && npm run build
         working-directory: src/Catalogo.Web
@@ -55,8 +51,6 @@ jobs:
         shell: pwsh
         run: |
           dotnet tool restore
-          if (!(Test-Path src/Catalogo.Api/Migrations)) { dotnet ef migrations add InitialCreate --project src/Catalogo.Api }
-          dotnet build src/Catalogo.Api -c Release
           $env:ASPNETCORE_ENVIRONMENT = 'Development'
           $api = Start-Process dotnet -ArgumentList 'src/Catalogo.Api/bin/Release/net8.0/Catalogo.Api.dll --urls http://localhost:5080' -PassThru -WindowStyle Hidden -RedirectStandardOutput api.log -RedirectStandardError api-error.log
           try {
