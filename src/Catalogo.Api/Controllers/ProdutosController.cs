@@ -8,20 +8,20 @@ namespace Catalogo.Api.Controllers;
 [ApiController, Authorize, Route("api/produtos")]
 public class ProdutosController(CatalogoDb db) : ControllerBase
 {
-    private IQueryable<ProdutoResponse> Query => db.Produtos.AsNoTracking().Select(x => new ProdutoResponse(x.Id, x.Nome, x.Preco, x.Status,
+    private static IQueryable<ProdutoResponse> Project(IQueryable<Produto> query) => query.AsNoTracking().Select(x => new ProdutoResponse(x.Id, x.Nome, x.Preco, x.Status,
         x.IdUsuarioCadastro, x.IdUsuarioUpdate, x.UsuarioCadastro.Nome, x.UsuarioUpdate.Nome));
     private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     /// <summary>Lista produtos com busca por nome e filtro opcional de status, incluindo responsáveis.</summary>
     [HttpGet]
-    public async Task<IActionResult> List(string? search, bool? status) => Ok(await Query
-        .Where(x => (search == null || x.Nome.Contains(search)) && (status == null || x.Status == status)).OrderBy(x => x.Nome).ToListAsync());
+    public async Task<IActionResult> List(string? search, bool? status) => Ok(await Project(db.Produtos
+        .Where(x => (search == null || x.Nome.Contains(search)) && (status == null || x.Status == status)).OrderBy(x => x.Nome)).ToListAsync());
 
     /// <summary>Consulta um produto com sua auditoria.</summary>
     [HttpGet("{id:int}")]
     public async Task<IActionResult> Get(int id)
     {
-        var p = await Query.SingleOrDefaultAsync(x => x.Id == id);
+        var p = await Project(db.Produtos.Where(x => x.Id == id)).SingleOrDefaultAsync();
         return p is null ? NotFound() : Ok(p);
     }
 
@@ -33,7 +33,7 @@ public class ProdutosController(CatalogoDb db) : ControllerBase
         var p = new Produto { Nome = request.Nome.Trim(), Preco = request.Preco, Status = request.Status, IdUsuarioCadastro = UserId, IdUsuarioUpdate = UserId };
         db.Produtos.Add(p);
         await db.SaveChangesAsync();
-        return CreatedAtAction(nameof(Get), new { id = p.Id }, await Query.SingleAsync(x => x.Id == p.Id));
+        return CreatedAtAction(nameof(Get), new { id = p.Id }, await Project(db.Produtos.Where(x => x.Id == p.Id)).SingleAsync());
     }
 
     /// <summary>Atualiza produto preservando o criador e registrando o usuário atual como último editor.</summary>
