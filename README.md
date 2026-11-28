@@ -254,6 +254,8 @@ Resultados e limites estão em [docs/VALIDACAO.md](docs/VALIDACAO.md).
 
 A apresentação tem **2 minutos e 3 segundos (123 s)**, em **MP4 H.264, 1440 × 960**, com legendas. Percorre banco (1,0), API (4,0), Desktop (2,5), Website (2,5), auditoria e bloqueio de usuários inativos. As imagens são capturadas das aplicações reais; os registros utilizados são criados e alterados através da API. Autoria e prontuários aparecem na apresentação.
 
+[**▶ Gravação contínua do Website em funcionamento — MP4, 42 segundos**](docs/video/Website-percurso-completo.mp4): acompanhe as interações reais de login, cadastro, edição, pesquisa, status, exclusão e bloqueio por inativação, sem cortes.
+
 O roteiro está em [docs/DEMONSTRACAO.md](docs/DEMONSTRACAO.md). Para repetir as capturas em um banco de demonstração vazio: inicie API/Web, execute `npm ci --prefix tools/demo` e `node tools/demo/record.cjs`; em Windows execute o Desktop com `--evidence docs/images`. Use uma instância separada para não interferir nos seus dados.
 
 ## Demonstração para avaliação
